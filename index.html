@@ -31,7 +31,7 @@ iframe{position:fixed;inset:0;width:100%;height:100%;border:0}
   else u=localStorage.getItem(K)||'';
   if(!OK.test(u)){msg.textContent='이 폰에 하루 기록 주소가 없습니다. 받은 링크로 한 번 여세요.';go.hidden=true;help.hidden=false;return}
   var ok=false;
-  window.addEventListener('message',function(e){if(e.data==='daylog-ok'){ok=true;help.hidden=true}});
+  window.addEventListener('message',function(e){if(e.data==='daylog-ok'){ok=true;help.hidden=true}else if(typeof e.data==='string'&&e.data.indexOf('daylog-now:')===0){var n=e.data.slice(11);document.title='하루 기록'+(n?' | '+n:'')}   /* PC 위젯 캐릭터가 창 제목에서 하는 중인 일을 읽는다 */});
   go.href=u;
   document.getElementById('f').src=u;
   /* 로그인이 풀렸거나 폰이 막으면 안에서 안 열린다. 그때만 바로 여는 버튼을 보인다 */
